@@ -63,25 +63,26 @@
 </style>
 <script>
 (function () {
+  var TEMAS = { terroso: '#3A2A25', safira: '#173A6E' };
   var q = new URLSearchParams(location.search).get('paleta'), p = q;
   try { if (q) localStorage.setItem('previa-paleta', q); else p = localStorage.getItem('previa-paleta'); } catch (e) {}
-  if (p !== 'terroso') return;
-  document.documentElement.setAttribute('data-paleta', 'terroso');
+  if (!TEMAS[p]) return;
+  document.documentElement.setAttribute('data-paleta', p);
   document.querySelectorAll('link[rel="stylesheet"][href*="/assets/css/"]').forEach(function (l) {
-    var h = l.getAttribute('href'); if (h.indexOf('/assets/css/terroso/') < 0) l.setAttribute('href', h.replace('/assets/css/', '/assets/css/terroso/'));
+    var h = l.getAttribute('href'); if (!/\/assets\/css\/(terroso|safira)\//.test(h)) l.setAttribute('href', h.replace('/assets/css/', '/assets/css/' + p + '/'));
   });
-  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#3A2A25');
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', TEMAS[p]);
 })();
 document.addEventListener('DOMContentLoaded', function () {
-  var terroso = document.documentElement.getAttribute('data-paleta') === 'terroso';
+  var p = document.documentElement.getAttribute('data-paleta') || 'azul';
   document.querySelectorAll('.previa-cores button').forEach(function (b) {
-    b.setAttribute('aria-pressed', (b.getAttribute('data-paleta') === 'terroso') === terroso ? 'true' : 'false');
+    b.setAttribute('aria-pressed', b.getAttribute('data-paleta') === p ? 'true' : 'false');
     b.addEventListener('click', function () {
       try { localStorage.setItem('previa-paleta', b.getAttribute('data-paleta')); } catch (e) {}
       var u = new URL(location.href); u.searchParams.set('paleta', b.getAttribute('data-paleta')); location.href = u.toString();
     });
   });
-  if (terroso) document.querySelectorAll('img[src*="/assets/img/blog/"]').forEach(function (i) { i.src = i.getAttribute('src').replace('/assets/img/blog/', '/assets/img/blog-terroso/'); });
+  if (p !== 'azul') document.querySelectorAll('img[src*="/assets/img/blog/"]').forEach(function (i) { i.src = i.getAttribute('src').replace('/assets/img/blog/', '/assets/img/blog-' + p + '/'); });
 });
 </script>
 <script>
@@ -97,7 +98,7 @@ document.addEventListener('submit', function (e) {
 </script>
 </head>
 <body>
-<div class="previa-faixa" role="region" aria-label="Prévia do site para aprovação"><div class="previa-wrap"><strong>Prévia do site para aprovação.</strong><span>Abra e revise estas 4 páginas:</span><ul class="previa-links"><li><a href="/previa-dra-andressa/">Início</a></li><li><a href="/previa-dra-andressa/saude-mental/avaliacao-global/" aria-current="page">Avaliação global</a></li><li><a href="/previa-dra-andressa/sobre/">Sobre</a></li><li><a href="/previa-dra-andressa/blog/sinais-de-autismo/">Artigo do blog</a></li></ul><div class="previa-linha2"><div class="previa-cores" role="group" aria-label="Escolha a paleta de cores"><span>Compare as cores:</span><button type="button" data-paleta="azul" aria-pressed="true"><i style="background:#1E3550"></i>Opção 1: azul-marinho</button><button type="button" data-paleta="terroso" aria-pressed="false"><i style="background:#3A2A25"></i>Opção 2: tons terrosos</button></div><span class="previa-nota">As outras páginas ainda estão em construção.</span></div></div></div>
+<div class="previa-faixa" role="region" aria-label="Prévia do site para aprovação"><div class="previa-wrap"><strong>Prévia do site para aprovação.</strong><span>Abra e revise estas 4 páginas:</span><ul class="previa-links"><li><a href="/previa-dra-andressa/">Início</a></li><li><a href="/previa-dra-andressa/saude-mental/avaliacao-global/" aria-current="page">Avaliação global</a></li><li><a href="/previa-dra-andressa/sobre/">Sobre</a></li><li><a href="/previa-dra-andressa/blog/sinais-de-autismo/">Artigo do blog</a></li></ul><div class="previa-linha2"><div class="previa-cores" role="group" aria-label="Escolha a paleta de cores"><span>Compare as cores:</span><button type="button" data-paleta="azul" aria-pressed="true"><i style="background:#1E3550"></i>Opção 1: azul-marinho</button><button type="button" data-paleta="terroso" aria-pressed="false"><i style="background:#3A2A25"></i>Opção 2: tons terrosos</button><button type="button" data-paleta="safira" aria-pressed="false"><i style="background:#173A6E"></i>Opção 3: azul-safira</button></div><span class="previa-nota">As outras páginas ainda estão em construção.</span></div></div></div>
 <!-- IAGO:HEADER -->
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar">
