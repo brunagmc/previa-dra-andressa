@@ -836,30 +836,30 @@ main .sumario a:hover { color: var(--c-primary); }
 .erro-codigo { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent-text); margin-bottom: 10px; }
 .erro-topo .actions { margin-top: 28px; justify-content: center; }
 
-/* ===== Hero da home mais compacto (30/11/2026, pedido da Bruna) =====
+/* ===== Heroes com foto (home e Saúde mental) mais compactos (30/11/2026, pedido da Bruna) =====
    Em 1440 px o hero tinha 1018 px de altura, H1 em 4 linhas e a foto ampliada.
    Agora o hero cabe na primeira tela com os botões e as provas, e a foto não passa do tamanho original. */
 @media (min-width: 900px) {
-  .hero-cover:not(.hero-hub) { min-height: 0; padding-block: clamp(44px, 4vw, 60px); }
-  .hero-cover:not(.hero-hub) .hero-text { max-width: 600px; }
-  .hero-cover:not(.hero-hub) .eyebrow { margin-bottom: 18px; }
-  .hero-cover:not(.hero-hub) h1 { font-size: clamp(2rem, 1.3rem + 1.6vw, 2.75rem); max-width: 22ch; }
-  .hero-cover:not(.hero-hub) .lead { font-size: 1.0625rem; max-width: 54ch; margin-top: 18px; }
-  .hero-cover:not(.hero-hub) .actions { margin-top: 26px; flex-wrap: nowrap; gap: 12px; }
-  .hero-cover:not(.hero-hub) .actions .btn { min-height: 52px; padding-inline: 22px; font-size: 1rem; white-space: nowrap; }
-  .hero-cover:not(.hero-hub) .hero-text { max-width: 680px; }
-  .hero-cover:not(.hero-hub) .hero-provas { margin-top: 28px; }
-  .hero-cover:not(.hero-hub) .hero-provas li { padding: 14px 18px; }
+  .hero-cover { min-height: 0; padding-block: clamp(44px, 4vw, 60px); }
+  .hero-cover .hero-text { max-width: 600px; }
+  .hero-cover .eyebrow { margin-bottom: 18px; }
+  .hero-cover h1 { font-size: clamp(2rem, 1.3rem + 1.6vw, 2.75rem); max-width: 22ch; }
+  .hero-cover .lead { font-size: 1.0625rem; max-width: 54ch; margin-top: 18px; }
+  .hero-cover .actions { margin-top: 26px; flex-wrap: nowrap; gap: 12px; }
+  .hero-cover .actions .btn { min-height: 52px; padding-inline: 22px; font-size: 1rem; white-space: nowrap; }
+  .hero-cover .hero-text { max-width: 680px; }
+  .hero-cover .hero-provas { margin-top: 28px; }
+  .hero-cover .hero-provas li { padding: 14px 18px; }
   /* Foto em tamanho natural (nunca ampliada), encostada à direita e misturada ao azul-marinho pela borda esquerda, como na referência */
-  .hero-cover:not(.hero-hub) > img { left: auto; right: 0; width: auto; height: 100%; max-width: 54%; object-fit: cover; object-position: 50% 15%;
+  .hero-cover > img { left: auto; right: 0; width: auto; height: 100%; max-width: 54%; object-fit: cover; object-position: 50% 15%;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
-  .hero-cover:not(.hero-hub)::before { background: linear-gradient(0deg, rgba(22, 40, 61, .35) 0%, rgba(22, 40, 61, 0) 28%); }
+  .hero-cover::before { background: linear-gradient(0deg, rgba(22, 40, 61, .35) 0%, rgba(22, 40, 61, 0) 28%); }
 }
 /* Telas médias (900 a 1279 px): foto mais estreita e botões podem quebrar linha, para o texto não passar por cima da foto */
 @media (min-width: 900px) and (max-width: 1279px) {
-  .hero-cover:not(.hero-hub) > img { max-width: 42%; }
-  .hero-cover:not(.hero-hub) .hero-text { max-width: 56%; }
-  .hero-cover:not(.hero-hub) .actions { flex-wrap: wrap; }
+  .hero-cover > img { max-width: 42%; }
+  .hero-cover .hero-text { max-width: 56%; }
+  .hero-cover .actions { flex-wrap: wrap; }
 }
 /* Cabeçalho em 1024 a 1179 px: o botão de ligar passava da borda direita (vazava 65 px em 1024) */
 @media (min-width: 1024px) and (max-width: 1179px) {
