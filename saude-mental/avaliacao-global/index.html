@@ -41,20 +41,49 @@
 <!-- IAGO:SCHEMA -->
 <!-- /IAGO:SCHEMA -->
 <style id="previa">
-.previa-faixa { position: relative; z-index: 60; background: #9CC3E6; color: #1E3550; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+.previa-faixa { position: relative; z-index: 60; background: var(--c-accent); color: var(--c-primary); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
 .previa-wrap { width: min(100% - 32px, 1200px); margin-inline: auto; padding: 10px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; font-size: 14px; line-height: 1.4; text-align: center; }
 .previa-wrap strong { font-weight: 700; }
 .previa-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; counter-reset: pv; }
 .previa-links li { counter-increment: pv; }
-.previa-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px 4px 6px; border-radius: 999px; background: rgba(255,255,255,.55); color: #1E3550; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
-.previa-links a::before { content: counter(pv); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1E3550; color: #fff; font-size: 12px; font-weight: 700; }
-.previa-links a:hover { background: #fff; }
-.previa-links a[aria-current="page"] { background: #1E3550; color: #fff; }
-.previa-links a[aria-current="page"]::before { background: #9CC3E6; color: #1E3550; }
+.previa-links a, .previa-cores button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px 4px 6px; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); color: var(--c-primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
+.previa-links a::before { content: counter(pv); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c-primary); color: #fff; font-size: 12px; font-weight: 700; }
+.previa-links a:hover, .previa-cores button:hover { background: #fff; }
+.previa-links a[aria-current="page"] { background: var(--c-primary); color: #fff; }
+.previa-links a[aria-current="page"]::before { background: var(--c-accent); color: var(--c-primary); }
+.previa-linha2 { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; }
+.previa-cores { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.previa-cores button { padding: 4px 12px; }
+.previa-cores button i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.previa-cores button[aria-pressed="true"] { background: var(--c-primary); color: #fff; }
+.previa-cores button:focus-visible, .previa-links a:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
 .previa-nota { font-size: 13px; opacity: .85; }
-.previa-aviso-form { margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: #EAF3FB; color: #1E3550; font-size: 14px; }
+.previa-aviso-form { margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); font-size: 14px; }
 @media (max-width: 640px) { .previa-wrap { font-size: 13px; padding: 8px 0; } .previa-nota { display: none; } }
 </style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('paleta'), p = q;
+  try { if (q) localStorage.setItem('previa-paleta', q); else p = localStorage.getItem('previa-paleta'); } catch (e) {}
+  if (p !== 'terroso') return;
+  document.documentElement.setAttribute('data-paleta', 'terroso');
+  document.querySelectorAll('link[rel="stylesheet"][href*="/assets/css/"]').forEach(function (l) {
+    var h = l.getAttribute('href'); if (h.indexOf('/assets/css/terroso/') < 0) l.setAttribute('href', h.replace('/assets/css/', '/assets/css/terroso/'));
+  });
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#3A2A25');
+})();
+document.addEventListener('DOMContentLoaded', function () {
+  var terroso = document.documentElement.getAttribute('data-paleta') === 'terroso';
+  document.querySelectorAll('.previa-cores button').forEach(function (b) {
+    b.setAttribute('aria-pressed', (b.getAttribute('data-paleta') === 'terroso') === terroso ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('previa-paleta', b.getAttribute('data-paleta')); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set('paleta', b.getAttribute('data-paleta')); location.href = u.toString();
+    });
+  });
+  if (terroso) document.querySelectorAll('img[src*="/assets/img/blog/"]').forEach(function (i) { i.src = i.getAttribute('src').replace('/assets/img/blog/', '/assets/img/blog-terroso/'); });
+});
+</script>
 <script>
 document.addEventListener('submit', function (e) {
   var f = e.target; if (!f || !f.matches('form')) return;
@@ -68,7 +97,7 @@ document.addEventListener('submit', function (e) {
 </script>
 </head>
 <body>
-<div class="previa-faixa" role="region" aria-label="Prévia do site para aprovação"><div class="previa-wrap"><strong>Prévia do site para aprovação.</strong><span>Abra e revise estas 4 páginas:</span><ul class="previa-links"><li><a href="/previa-dra-andressa/">Início</a></li><li><a href="/previa-dra-andressa/saude-mental/avaliacao-global/" aria-current="page">Avaliação global</a></li><li><a href="/previa-dra-andressa/sobre/">Sobre</a></li><li><a href="/previa-dra-andressa/blog/sinais-de-autismo/">Artigo do blog</a></li></ul><span class="previa-nota">As outras páginas ainda estão em construção.</span></div></div>
+<div class="previa-faixa" role="region" aria-label="Prévia do site para aprovação"><div class="previa-wrap"><strong>Prévia do site para aprovação.</strong><span>Abra e revise estas 4 páginas:</span><ul class="previa-links"><li><a href="/previa-dra-andressa/">Início</a></li><li><a href="/previa-dra-andressa/saude-mental/avaliacao-global/" aria-current="page">Avaliação global</a></li><li><a href="/previa-dra-andressa/sobre/">Sobre</a></li><li><a href="/previa-dra-andressa/blog/sinais-de-autismo/">Artigo do blog</a></li></ul><div class="previa-linha2"><div class="previa-cores" role="group" aria-label="Escolha a paleta de cores"><span>Compare as cores:</span><button type="button" data-paleta="azul" aria-pressed="true"><i style="background:#1E3550"></i>Opção 1: azul-marinho</button><button type="button" data-paleta="terroso" aria-pressed="false"><i style="background:#3A2A25"></i>Opção 2: tons terrosos</button></div><span class="previa-nota">As outras páginas ainda estão em construção.</span></div></div></div>
 <!-- IAGO:HEADER -->
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="topbar">
