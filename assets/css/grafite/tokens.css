@@ -1,19 +1,19 @@
 /* Gerado pelo IAgo a partir de docs/07-design-system.json. Não edite à mão: rode iago_aplicar_design. */
 :root {
-  --c-primary: #173A6E;
-  --c-primary-hover: #102C55;
-  --c-primary-soft: #E8F1FC;
+  --c-primary: #2E3238;
+  --c-primary-hover: #22252A;
+  --c-primary-soft: #EAF3FB;
   --c-on-primary: #ffffff;
-  --c-accent: #A9CBF2;
-  --c-text: #16213A;
-  --c-text-muted: #56627A;
+  --c-accent: #9CC3E6;
+  --c-text: #1F2226;
+  --c-text-muted: #5D626A;
   --c-surface: #FFFFFF;
-  --c-surface-alt: #F2F6FB;
-  --c-dark: color-mix(in srgb, #16213A 92%, #000);
-  --c-border: #DFE7F2;
+  --c-surface-alt: #F4F5F7;
+  --c-dark: color-mix(in srgb, #1F2226 92%, #000);
+  --c-border: #E3E6EA;
   --c-success: #2E6B4F;
   --c-error: #B3261E;
-  --c-focus: #2558A8;
+  --c-focus: #2F6496;
 
   --f-heading: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
