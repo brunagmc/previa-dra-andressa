@@ -170,15 +170,17 @@ body { background: var(--c-surface); }
 .step h3 { color: #fff; font-size: 1.25rem; }
 .step p { color: #dbe7f3; }
 
-/* ---------- ROTEIRO DA AVALIAÇÃO GLOBAL: painel escuro com cards numerados ---------- */
+/* ---------- ROTEIRO: painel escuro com cards. Número só quando a lista é sequência real (.roteiro-seq) ---------- */
 .roteiro-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .roteiro-grid .section-head { margin-bottom: 0; }
 .roteiro-foto { margin-top: 28px; }
 .roteiro-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; border-radius: var(--r-xl); }
-.roteiro { counter-reset: r; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.roteiro li { position: relative; padding: 20px 20px 20px 64px; border-radius: var(--r-lg); background: #fff; color: var(--c-primary); font-weight: 600; line-height: 1.4; min-height: 84px; display: flex; align-items: center; }
-.roteiro li::before { counter-increment: r; content: counter(r); position: absolute; left: 18px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-accent); color: var(--c-primary); font-weight: 700; font-size: .9375rem; }
-.roteiro-nota { margin-top: 22px; }
+.roteiro { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.roteiro li { position: relative; padding: 20px 20px 20px 46px; border-radius: var(--r-lg); background: #fff; color: var(--c-primary); font-weight: 600; line-height: 1.4; min-height: 84px; display: flex; align-items: center; }
+.roteiro li::before { content: ""; position: absolute; left: 20px; top: 50%; translate: 0 -50%; width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
+.roteiro-seq { counter-reset: r; }
+.roteiro-seq li { padding-left: 64px; }
+.roteiro-seq li::before { counter-increment: r; content: counter(r); left: 18px; display: grid; place-items: center; width: 32px; height: 32px; color: var(--c-primary); font-weight: 700; font-size: .9375rem; }
 @media (max-width: 999px) { .roteiro-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 639px) { .roteiro { grid-template-columns: minmax(0, 1fr); } }
 
@@ -261,9 +263,9 @@ body { background: var(--c-surface); }
 .dados-local li { display: block; }
 .singular-card { padding: clamp(26px, 3vw, 40px); border-radius: var(--r-xl); background: var(--c-primary); color: #dbe7f3; box-shadow: var(--sombra-alta); }
 .singular-card h3 { color: #fff; font-size: 1.375rem; margin-bottom: 20px; }
-.singular-lista { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 14px; }
-.singular-lista li { position: relative; padding: 16px 18px 16px 64px; border-radius: var(--r-lg); background: rgba(255, 255, 255, .06); border: 1px solid rgba(156, 195, 230, .22); display: grid; gap: 2px; }
-.singular-lista li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--c-accent); color: var(--c-primary); font-weight: 700; font-size: .9375rem; }
+.singular-lista { list-style: none; padding: 0; display: grid; gap: 14px; }
+.singular-lista li { position: relative; padding: 16px 18px 16px 44px; border-radius: var(--r-lg); background: rgba(255, 255, 255, .06); border: 1px solid rgba(156, 195, 230, .22); display: grid; gap: 2px; }
+.singular-lista li::before { content: ""; position: absolute; left: 18px; top: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
 .singular-lista strong { color: #fff; font-size: 1.0625rem; }
 .singular-lista span { color: #dbe7f3; font-size: .9375rem; }
 .singular-card > p { margin-top: 20px; color: #dbe7f3; }
@@ -273,7 +275,6 @@ body { background: var(--c-surface); }
 .levar li { padding-left: 22px; position: relative; color: var(--c-text); }
 .levar li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
 .painel-escuro .levar p, .painel-escuro .levar li { color: var(--c-text); }
-.roteiro-nota { margin-top: 18px; font-size: 1rem; }
 
 /* ---------- efeito ao passar o mouse nos cards (sem abas, sem bordas coloridas) ----------
    O card inteiro vira azul-marinho e o texto clareia, como nos cards escuros do modelo.
@@ -407,11 +408,11 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main dd a:not(.btn):hover {
   .hero-servico .hero-provas li + li { border-left: 0; border-top: 1px solid rgba(156, 195, 230, .25); }
 }
 
-/* As 5 áreas da avaliação: lista numerada limpa, número em círculo azul claro */
-.areas { counter-reset: area; list-style: none; padding: 0; display: grid; gap: 4px; margin-block: 24px; }
-.areas li { counter-increment: area; position: relative; padding: 14px 0 14px 56px; border-bottom: 1px solid var(--c-border); display: grid; gap: 2px; }
+/* Áreas da avaliação: lista limpa com marcador (não é sequência, então sem número) */
+.areas { list-style: none; padding: 0; display: grid; gap: 4px; margin-block: 24px; }
+.areas li { position: relative; padding: 14px 0 14px 24px; border-bottom: 1px solid var(--c-border); display: grid; gap: 2px; }
 .areas li:last-child { border-bottom: 0; }
-.areas li::before { content: counter(area); position: absolute; left: 0; top: 14px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-primary-soft); color: var(--c-primary); font-weight: 700; font-size: .9375rem; }
+.areas li::before { content: ""; position: absolute; left: 0; top: calc(14px + .55em); width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
 .areas strong { color: var(--c-primary); font-weight: 650; }
 .areas span { color: var(--c-text-muted); font-size: .9375rem; }
 
@@ -424,17 +425,16 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, main dd a:not(.btn):hover {
 .lista-inclui span { color: var(--c-text-muted); font-size: .9375rem; line-height: 1.5; }
 @media (max-width: 639px) { .lista-inclui { grid-template-columns: minmax(0, 1fr); } }
 
-/* Tabela do diário: proporção pensada, número em círculo, coluna "por que ajuda" com fundo suave */
+/* Tabela do diário: proporção pensada, sem número (temas não são sequência), coluna "por que ajuda" com fundo suave */
 .tabela-diario { border-radius: var(--r-xl); background: #fff; box-shadow: var(--sombra-card); padding: clamp(8px, 1vw, 14px); overflow: hidden; }
-.tabela-diario table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; counter-reset: tema; font-size: 1rem; }
+.tabela-diario table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 1rem; }
 .tabela-diario thead th { padding: 18px 24px 14px; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-muted); background: none; border-bottom: 1px solid var(--c-border); text-align: left; }
 .tabela-diario thead th:nth-child(1) { width: 26%; }
 .tabela-diario thead th:nth-child(2) { width: 37%; }
 .tabela-diario thead th:nth-child(3) { width: 37%; }
 .tabela-diario tbody th, .tabela-diario tbody td { padding: 22px 24px; vertical-align: top; border-bottom: 1px solid var(--c-border); line-height: 1.55; }
 .tabela-diario tbody tr:last-child th, .tabela-diario tbody tr:last-child td { border-bottom: 0; }
-.tabela-diario tbody th { counter-increment: tema; font-weight: 650; color: var(--c-primary); font-size: 1.0625rem; }
-.tabela-diario tbody th::before { content: counter(tema); display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 14px; border-radius: 50%; background: var(--c-accent); color: var(--c-primary); font-size: .875rem; font-weight: 700; vertical-align: middle; }
+.tabela-diario tbody th { font-weight: 650; color: var(--c-primary); font-size: 1.0625rem; }
 .tabela-diario tbody td { color: var(--c-text); }
 .tabela-diario tbody td:last-child { background: var(--c-primary-soft); color: var(--c-primary); }
 .tabela-diario tbody tr:first-child td:last-child { border-top-right-radius: 14px; }
@@ -772,11 +772,11 @@ main .sumario a:hover { color: var(--c-primary); }
 .art-corpo .frase-card p:not(.frase) { font-size: .9688rem; line-height: 1.6; color: var(--c-text-muted); margin: 0; }
 @media (max-width: 639px) { .frases { grid-template-columns: minmax(0, 1fr); } }
 
-/* Passos da avaliação */
-.passos-art { list-style: none; counter-reset: passo; padding: 0; margin: 24px 0; display: grid; gap: 0; }
-.passos-art li { counter-increment: passo; position: relative; display: grid; gap: 2px; padding: 18px 0 18px 60px; border-bottom: 1px solid var(--c-border); }
+/* O que entra na avaliação (artigo): lista com marcador, sem número */
+.passos-art { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 0; }
+.passos-art li { position: relative; display: grid; gap: 2px; padding: 18px 0 18px 26px; border-bottom: 1px solid var(--c-border); }
 .passos-art li:last-child { border-bottom: 0; }
-.passos-art li::before { content: counter(passo); position: absolute; left: 0; top: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-primary-soft); color: var(--c-primary); font-weight: 700; }
+.passos-art li::before { content: ""; position: absolute; left: 0; top: calc(18px + .6em); width: 10px; height: 10px; border-radius: 50%; background: var(--c-accent); }
 .passos-art strong { font-size: 1.0625rem; }
 .passos-art span { color: var(--c-text-muted); font-size: 1rem; line-height: 1.6; }
 
@@ -898,3 +898,7 @@ main .sumario a:hover { color: var(--c-primary); }
   .frente:hover .pontos-fortes span { color: #dbe7f3; }
   .frente:hover .pontos-fortes li { border-color: rgba(255, 255, 255, .15); }
 }
+
+/* Título do hero com formulário ao lado: entre 1000 e 1099px a coluna fica estreita e
+   "neurodesenvolvimento" quebrava no meio da palavra. Fonte um pouco menor só nessa faixa. */
+@media (min-width: 1000px) and (max-width: 1099px) { .hero-servico h1 { font-size: 2.375rem; } }
