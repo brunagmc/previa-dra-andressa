@@ -902,3 +902,10 @@ main .sumario a:hover { color: var(--c-primary); }
 /* Título do hero com formulário ao lado: entre 1000 e 1099px a coluna fica estreita e
    "neurodesenvolvimento" quebrava no meio da palavra. Fonte um pouco menor só nessa faixa. */
 @media (min-width: 1000px) and (max-width: 1099px) { .hero-servico h1 { font-size: 2.375rem; } }
+
+/* Título curto em cima de lista: a frase que apresentava a lista vira título,
+   e o bloco termina na lista (nunca em frase pequena de fechamento). */
+.lista-titulo { margin: 28px 0 4px; font-size: 1.125rem; line-height: 1.35; color: var(--c-primary); }
+.areas { margin-top: 8px; }
+.lista-consulta > .lista-titulo { margin: 0 0 18px; }
+.lista-consulta > ul:last-child { margin-bottom: 0; }
