@@ -35,19 +35,24 @@
     if (!bt) return;
     bt.addEventListener("click", function (ev) {
       ev.preventDefault();
+      if (li.classList.contains("fechado")) { li.classList.remove("fechado"); li.classList.remove("open"); }
       var aberto = li.classList.toggle("open");
       bt.setAttribute("aria-expanded", String(aberto));
     });
     li.addEventListener("focusout", function (ev) {
-      if (!li.contains(ev.relatedTarget) && window.matchMedia("(min-width:1024px)").matches) {
-        li.classList.remove("open"); bt.setAttribute("aria-expanded", "false");
-      }
+      if (li.contains(ev.relatedTarget)) return;
+      li.classList.remove("fechado");
+      if (window.matchMedia("(min-width:1024px)").matches) { li.classList.remove("open"); bt.setAttribute("aria-expanded", "false"); }
     });
+    li.addEventListener("mouseleave", function () { if (!li.contains(d.activeElement)) li.classList.remove("fechado"); });
+    li.addEventListener("mouseenter", function () { li.classList.remove("fechado"); });
   });
   d.addEventListener("keydown", function (ev) {
     if (ev.key !== "Escape") return;
-    d.querySelectorAll(".has-mega.open").forEach(function (li) {
+    d.querySelectorAll(".has-mega").forEach(function (li) {
+      if (!li.classList.contains("open") && !li.contains(d.activeElement) && !li.matches(":hover")) return;
       li.classList.remove("open");
+      if (window.matchMedia("(min-width:1024px)").matches) li.classList.add("fechado");
       var bt = li.querySelector(".mega-toggle");
       if (bt) { bt.setAttribute("aria-expanded", "false"); bt.focus(); }
     });

@@ -918,3 +918,9 @@ main .sumario a:hover { color: var(--c-primary); }
 .passos-seq { counter-reset: etapa; }
 .passos-seq li { counter-increment: etapa; padding-left: 60px; }
 .passos-seq li::before { content: counter(etapa); top: 18px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--c-primary-soft); color: var(--c-primary); font-weight: 700; font-size: 1rem; }
+
+/* mega menu: ao abrir, fica visível na hora (o Tab do teclado já alcança os itens); ao fechar, some depois do fade */
+.has-mega:hover > .mega, .has-mega:focus-within > .mega, .has-mega.open > .mega { transition: opacity .18s ease, transform .18s ease, visibility 0s; }
+/* mega menu: Escape fecha mesmo com o foco ou o mouse dentro (main.js tira a classe ao sair) */
+.has-mega.fechado > .mega { opacity: 0; visibility: hidden; }
+.has-mega.fechado .mega-toggle .i { transform: none; }
