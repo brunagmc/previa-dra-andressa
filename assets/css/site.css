@@ -681,7 +681,7 @@ main .chips-temas a { color: var(--c-primary); font-weight: 600; }
 main .art-autor-nome a { color: var(--c-primary); }
 .art-datas { font-size: .875rem; color: var(--c-text-muted); }
 .art-capa { margin-top: clamp(24px, 3vw, 36px); border-radius: var(--r-xl); overflow: hidden; background: var(--c-surface-alt); }
-.art-capa img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+.art-capa img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 25%; }
 
 .art-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(40px, 5vw, 72px); padding-block: clamp(32px, 4vw, 56px) clamp(56px, 6vw, 96px); }
 @media (min-width: 960px) {
