@@ -97,7 +97,8 @@
 
       var bt = form.querySelector('[type="submit"]');
       var status = form.querySelector(".form-status");
-      if (bt) bt.setAttribute("aria-busy", "true");
+      var rotulo = bt ? bt.textContent : "";
+      if (bt) { bt.setAttribute("aria-busy", "true"); if (bt.getAttribute("data-enviando")) bt.textContent = bt.getAttribute("data-enviando"); }
       var dados = {};
       new FormData(form).forEach(function (v, k) { dados[k] = v; });
       dados._t = Date.now() - inicio;
@@ -117,7 +118,7 @@
           location.href = form.getAttribute("data-obrigado") || "/obrigado/";
         })
         .catch(function () {
-          if (bt) bt.removeAttribute("aria-busy");
+          if (bt) { bt.removeAttribute("aria-busy"); bt.textContent = rotulo; }
           if (status) {
             status.setAttribute("data-tipo", "erro");
             var wa = meta("whatsapp");
