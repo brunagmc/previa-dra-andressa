@@ -968,3 +968,16 @@ main .sumario a:hover { color: var(--c-primary); }
 .depo-intro { justify-content: center; }
 .depo-intro strong { font-size: 1.375rem; line-height: 1.35; }
 @media (max-width: 999px) { .depo-intro strong { font-size: 1.25rem; } }
+
+/* Roteiro (07/12/2026): as duas colunas terminam juntas, cards da direita com a mesma altura */
+.roteiro li { font-weight: 500; font-size: 1.0625rem; line-height: 1.45; }
+@media (min-width: 1000px) {
+  .roteiro-grid { align-items: stretch; }
+  .roteiro-grid > div { display: flex; flex-direction: column; }
+  .roteiro-grid > div > .section-head { margin-bottom: 28px; }
+  .roteiro-grid > div > .levar, .roteiro-grid > div > .roteiro-foto { margin-top: auto; }
+  .roteiro-grid > div > .roteiro { flex: 1; grid-auto-rows: 1fr; }
+}
+
+/* Mega menu sem ícones (07/12/2026): item só com título e descrição */
+.mega-item { grid-template-columns: minmax(0, 1fr); }
