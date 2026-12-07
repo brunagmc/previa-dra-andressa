@@ -943,3 +943,23 @@ main .sumario a:hover { color: var(--c-primary); }
 }
 @media (max-width: 999px) { .diario-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .diario-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .diario-card { padding: 22px 20px 18px; } }
+
+/* Por onde começar (hub): cards com seta, no lugar da tabela */
+.caminhos > .lista-titulo:first-child { margin-top: 0; }
+.caminhos > .lista-titulo { margin-bottom: 16px; }
+.caminho-grid { display: grid; gap: 20px; }
+.caminho-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.caminho-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.caminho-card { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-xl); box-shadow: var(--sombra-card); padding: 24px 22px 20px; }
+.caminho-card h4 { margin: 0 0 14px; font-size: 1.125rem; line-height: 1.3; color: var(--c-primary); }
+.caminho-texto { margin: 0 0 20px; line-height: 1.6; color: var(--c-text); }
+.caminho-link { margin-top: auto; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r-lg); background: var(--c-primary-soft); color: var(--c-primary); font-weight: 650; line-height: 1.35; text-decoration: none; transition: background-color .2s ease, color .2s ease; }
+.caminho-link:hover { background: var(--c-primary); color: #fff; }
+.caminho-link:hover .diario-seta { background: #fff; color: var(--c-primary); }
+.caminho-link:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+@supports (grid-template-rows: subgrid) {
+  .caminho-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .caminho-link { margin-top: 0; }
+}
+@media (max-width: 899px) { .caminho-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .caminho-grid-4 { grid-template-columns: minmax(0, 1fr); } .caminho-grid { gap: 14px; } .caminho-card { padding: 22px 20px 18px; } }
