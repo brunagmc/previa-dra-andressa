@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="72" viewBox="0 0 360 72" role="img" aria-label="Dra. Andressa da Mata, Saúde mental">
-  <title>Dra. Andressa da Mata</title>
-  <style>
-    .nome{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:34px;fill:#1E3550}
-    .sub{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:600;font-size:11px;fill:#5B6573;letter-spacing:2.4px}
-  </style>
-  <text class="nome" x="0" y="36">Dra. Andressa da Mata</text>
-  <text class="sub" x="2" y="62">SAÚDE MENTAL</text>
-</svg>
