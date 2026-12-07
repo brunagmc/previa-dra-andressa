@@ -702,6 +702,7 @@ main .art-autor-nome a { color: var(--c-primary); }
 @media (min-width: 960px) { .art-lateral { margin-top: 0; } }
 .sumario { border-radius: var(--r-lg); background: var(--c-surface-alt); }
 .sumario summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 14px 22px; font-weight: 650; color: var(--c-primary); }
+.sumario-titulo { margin: 0; display: flex; align-items: center; min-height: 52px; padding: 14px 22px; font-weight: 650; color: var(--c-primary); }
 .sumario summary::-webkit-details-marker { display: none; }
 .sumario summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
 .sumario[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
