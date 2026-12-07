@@ -958,7 +958,7 @@ main .sumario a:hover { color: var(--c-primary); }
 .caminho-link:hover .diario-seta { background: #fff; color: var(--c-primary); }
 .caminho-link:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
 @supports (grid-template-rows: subgrid) {
-  .caminho-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .caminho-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
   .caminho-link { margin-top: 0; }
 }
 @media (max-width: 899px) { .caminho-grid-3 { grid-template-columns: minmax(0, 1fr); } }
