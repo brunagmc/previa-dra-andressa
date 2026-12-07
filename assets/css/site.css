@@ -963,3 +963,8 @@ main .sumario a:hover { color: var(--c-primary); }
 }
 @media (max-width: 899px) { .caminho-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 639px) { .caminho-grid-4 { grid-template-columns: minmax(0, 1fr); } .caminho-grid { gap: 14px; } .caminho-card { padding: 22px 20px 18px; } }
+
+/* depoimentos: o cartão escuro tem só o título (frase explicativa removida em 07/12/2026) */
+.depo-intro { justify-content: center; }
+.depo-intro strong { font-size: 1.375rem; line-height: 1.35; }
+@media (max-width: 999px) { .depo-intro strong { font-size: 1.25rem; } }
