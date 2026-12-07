@@ -310,19 +310,61 @@ document.addEventListener('submit', function (e) {
       <h2 id="preparar-titulo">Como se preparar: <span class="hl">o que observar nas semanas antes da consulta</span></h2>
       <p class="answer">Anotar a rotina nas duas semanas antes da consulta ajuda a médica a enxergar padrões que a memória deixa escapar. Não precisa ser um diário perfeito: algumas linhas por dia já fazem diferença.</p>
     </div>
-    <div class="tabela-diario reveal">
-      <table>
-        <caption class="sr-only">O que anotar antes da avaliação global e por que cada anotação ajuda</caption>
-        <thead><tr><th scope="col">Tema</th><th scope="col">O que anotar</th><th scope="col">Por que ajuda</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Sono</th><td data-label="O que anotar">Hora de deitar e de acordar, despertares durante a noite, pesadelos e cochilos.</td><td data-label="Por que ajuda">Noites mal dormidas pioram a atenção, o humor e o comportamento e podem imitar outros quadros.</td></tr>
-          <tr><th scope="row">Alimentação</th><td data-label="O que anotar">O que a pessoa come e recusa, os horários e as mudanças de apetite.</td><td data-label="Por que ajuda">Seletividade e mudanças de apetite ajudam a entender ansiedade, questões sensoriais e humor.</td></tr>
-          <tr><th scope="row">Crises</th><td data-label="O que anotar">O que aconteceu antes, durante e depois de cada crise ou explosão.</td><td data-label="Por que ajuda">Mostra o que desencadeia a crise e o que ajuda a passar, a base das orientações do plano.</td></tr>
-          <tr><th scope="row">Atenção e organização</th><td data-label="O que anotar">Tarefas esquecidas, interrupções e o tempo para começar e terminar algo.</td><td data-label="Por que ajuda">Ajuda a separar a distração do dia a dia de um padrão que se repete.</td></tr>
-          <tr><th scope="row">Humor e energia</th><td data-label="O que anotar">Dias de mais tristeza, irritação ou cansaço e o que estava acontecendo.</td><td data-label="Por que ajuda">Revela ciclos e gatilhos que não aparecem numa única conversa.</td></tr>
-          <tr><th scope="row">Escola, trabalho e família</th><td data-label="O que anotar">Relatórios de professores ou do trabalho e casos de TEA, TDAH ou atraso de fala na família.</td><td data-label="Por que ajuda">Mostra o comportamento em outros ambientes; TEA e TDAH têm um componente familiar.</td></tr>
-        </tbody>
-      </table>
+    <div class="diario-grid">
+      <article class="diario-card">
+        <h3>Sono</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">Hora de deitar e de acordar, despertares durante a noite, pesadelos e cochilos.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Noites mal dormidas pioram a atenção, o humor e o comportamento e podem imitar outros quadros.</p></div>
+        </div>
+      </article>
+      <article class="diario-card">
+        <h3>Alimentação</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">O que a pessoa come e recusa, os horários e as mudanças de apetite.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Seletividade e mudanças de apetite ajudam a entender ansiedade, questões sensoriais e humor.</p></div>
+        </div>
+      </article>
+      <article class="diario-card">
+        <h3>Crises</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">O que aconteceu antes, durante e depois de cada crise ou explosão.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Mostra o que desencadeia a crise e o que ajuda a passar, a base das orientações do plano.</p></div>
+        </div>
+      </article>
+      <article class="diario-card">
+        <h3>Atenção e organização</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">Tarefas esquecidas, interrupções e o tempo para começar e terminar algo.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Ajuda a separar a distração do dia a dia de um padrão que se repete.</p></div>
+        </div>
+      </article>
+      <article class="diario-card">
+        <h3>Humor e energia</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">Dias de mais tristeza, irritação ou cansaço e o que estava acontecendo.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Revela ciclos e gatilhos que não aparecem numa única conversa.</p></div>
+        </div>
+      </article>
+      <article class="diario-card">
+        <h3>Escola, trabalho e família</h3>
+        <p class="diario-rotulo">O que anotar</p>
+        <p class="diario-anotar">Relatórios de professores ou do trabalho e casos de TEA, TDAH ou atraso de fala na família.</p>
+        <div class="diario-porque">
+          <span class="diario-seta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <div><p class="diario-rotulo">Por que ajuda</p><p>Mostra o comportamento em outros ambientes. TEA e TDAH também têm um componente familiar.</p></div>
+        </div>
+      </article>
     </div>
     <div class="levar-faixa">
       <h3>No dia da consulta, leve também</h3>
